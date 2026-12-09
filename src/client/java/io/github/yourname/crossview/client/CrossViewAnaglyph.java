@@ -6,8 +6,8 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.renderpearl.api.GpuFormat;
 import com.mojang.renderpearl.api.commands.RenderPass;
 import com.mojang.renderpearl.api.textures.FilterMode;
-import java.util.Optional;
 import net.minecraft.client.renderer.GameRenderer;
+import net.minecraft.client.renderer.RenderPassLayouts;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.state.level.LevelRenderState;
 import org.joml.Matrix4f;
@@ -88,8 +88,8 @@ public final class CrossViewAnaglyph {
 
 		try (RenderPass pass = RenderSystem.getDevice()
 				.createCommandEncoder()
-				.createRenderPass(() -> "CrossView anaglyph composite", main.getColorTextureView(), Optional.empty())) {
-			pass.setPipeline(RenderSystem.getCompiledPipeline(pipeline));
+				.createRenderPass(() -> "CrossView anaglyph composite", RenderPassLayouts.COLOR_ONLY, main.getColorTextureView())) {
+			pass.setPipeline(RenderSystem.getCompiledPipeline(pipeline, pass.activeSubpass()));
 			RenderSystem.bindDefaultUniforms(pass);
 			pass.setUniform(
 					"InSampler",

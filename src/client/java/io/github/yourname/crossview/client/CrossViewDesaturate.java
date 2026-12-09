@@ -10,8 +10,8 @@ import com.mojang.renderpearl.api.buffers.GpuBuffer;
 import com.mojang.renderpearl.api.commands.RenderPass;
 import com.mojang.renderpearl.api.textures.FilterMode;
 import java.nio.ByteBuffer;
-import java.util.Optional;
 import io.github.arturopakastur.crossview.CrossView;
+import net.minecraft.client.renderer.RenderPassLayouts;
 import org.lwjgl.system.MemoryStack;
 
 /**
@@ -88,8 +88,8 @@ public final class CrossViewDesaturate {
 
 		try (RenderPass pass = RenderSystem.getDevice()
 				.createCommandEncoder()
-				.createRenderPass(() -> "CrossView desaturate", main.getColorTextureView(), Optional.empty())) {
-			pass.setPipeline(RenderSystem.getCompiledPipeline(CrossViewPipelines.DESATURATE));
+				.createRenderPass(() -> "CrossView desaturate", RenderPassLayouts.COLOR_ONLY, main.getColorTextureView())) {
+			pass.setPipeline(RenderSystem.getCompiledPipeline(CrossViewPipelines.DESATURATE, pass.activeSubpass()));
 			pass.setUniform(
 					"InSampler",
 					scratch.getColorTextureView(),

@@ -2,7 +2,6 @@ package io.github.arturopakastur.crossview.client.mixin;
 
 import io.github.arturopakastur.crossview.client.CrossViewConfig;
 import io.github.arturopakastur.crossview.client.CrossViewSideBySide;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
 import net.minecraft.world.entity.Entity;
@@ -19,7 +18,7 @@ public class HudMixin {
 	 * which makes it appear in front of or behind the screen.
 	 */
 	@Inject(method = "extractCrosshair", at = @At("HEAD"), cancellable = true)
-	private void crossview$crosshairStart(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+	private void crossview$crosshairStart(GuiGraphicsExtractor graphics, CallbackInfo ci) {
 		if (!CrossViewConfig.crosshair) {
 			ci.cancel();
 			return;
@@ -33,7 +32,7 @@ public class HudMixin {
 	}
 
 	@Inject(method = "extractCrosshair", at = @At("RETURN"))
-	private void crossview$crosshairEnd(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+	private void crossview$crosshairEnd(GuiGraphicsExtractor graphics, CallbackInfo ci) {
 		if (CrossViewConfig.crosshair && CrossViewSideBySide.crosshairShift() != 0.0F) {
 			graphics.pose().popMatrix();
 		}

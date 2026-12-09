@@ -7,10 +7,10 @@ import com.mojang.renderpearl.api.GpuFormat;
 import com.mojang.renderpearl.api.commands.RenderPass;
 import com.mojang.renderpearl.api.textures.FilterMode;
 import com.mojang.renderpearl.api.textures.GpuTextureView;
-import java.util.Optional;
 import io.github.arturopakastur.crossview.CrossView;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GameRenderer;
+import net.minecraft.client.renderer.RenderPassLayouts;
 import net.minecraft.client.renderer.state.GameRenderState;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.state.level.LevelRenderState;
@@ -159,9 +159,9 @@ public final class CrossViewSideBySide {
 
 			try (RenderPass pass = RenderSystem.getDevice()
 					.createCommandEncoder()
-					.createRenderPass(() -> "CrossView side by side", composite.getColorTextureView(), Optional.empty())) {
+					.createRenderPass(() -> "CrossView side by side", RenderPassLayouts.COLOR_ONLY, composite.getColorTextureView())) {
 				var sampler = RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST);
-				pass.setPipeline(RenderSystem.getCompiledPipeline(CrossViewPipelines.SBS_COMPOSE));
+				pass.setPipeline(RenderSystem.getCompiledPipeline(CrossViewPipelines.SBS_COMPOSE, pass.activeSubpass()));
 				pass.setUniform("Sampler0", eyeZeroCopy.getColorTextureView(), sampler);
 				pass.setUniform("Sampler1", main.getColorTextureView(), sampler);
 				pass.draw(3, 1, 0, 0);
