@@ -1,6 +1,6 @@
 # CrossView
 
-Native stereoscopic 3D for Minecraft **26.4** (Fabric). No shaders or extra programs needed.
+Native stereoscopic 3D for Minecraft (Fabric). No shaders or extra programs needed.
 
 An independent reimplementation of the CrossView mod for Minecraft 1.16.5 by **AutogolazzoJr**, rebuilt from scratch for the new renderer.
 
@@ -48,9 +48,9 @@ One extra value for Dynamic Crosshair can only be changed in `config/crossview.j
 
 ## Requirements
 
-- Minecraft **26.4**
+- The respective Minecraft version for the mod.
 - [Fabric Loader](https://fabricmc.net/use/) 0.20.1 or newer
-- [Fabric API](https://modrinth.com/mod/fabric-api) for 26.4
+- [Fabric API](https://modrinth.com/mod/fabric-api) for the chosen mod version.
 - Java 25
 
 Put the CrossView jar and the Fabric API jar into your `mods` folder.
